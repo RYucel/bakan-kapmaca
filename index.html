@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakan Kapmaca · CTP–TDP Koalisyon Çekilişi</title>
+  <meta name="description" content="KKTC'de yeni koalisyon kuruluyor! CTP ve TDP milletvekilleri arasında 10 bakanlığı rastgele paylaştıran neşeli kura oyunu. TDP'nin kontenjanı tam 2 bakanlık.">
+  <meta name="theme-color" content="#fff7e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎰%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> KKTC · 11. Dönem · CTP–TDP Koalisyonu</p>
+        <h1>Bakan <span class="marker">Kapmaca</span></h1>
+        <p class="lede">
+          Yeni hükümet kuruluyor, koltuklar kapış kapış! Kura çek; 10 bakanlık
+          CTP ile TDP milletvekilleri arasında adil(!) paylaşılsın.
+          <strong>Tek kural: TDP tam 2 bakanlık alabilir.</strong>
+        </p>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <div class="stamp">
+          <span>RESMÎ(!)</span>
+          <strong>KURA</strong>
+          <span>ADİL ÇEKİLİŞ</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="panel" aria-label="Kura tahtası">
+      <div class="board-top">
+        <div class="pm-card">
+          <span class="avatar avatar-pm has-photo" aria-hidden="true"><img src="foto/sila-usar.jpg" alt="" width="480" height="600" decoding="async"></span>
+          <div class="pm-info">
+            <p class="pm-label">Başbakan · Pazarlık dışı</p>
+            <p class="pm-name">Sıla Usar İncirli</p>
+          </div>
+          <span class="party-pill ctp">CTP</span>
+        </div>
+
+        <div class="quota-wrap">
+          <div class="quota quota-ctp" id="quotaCtp">
+            <div class="quota-head">
+              <span class="dot" aria-hidden="true"></span>
+              <strong>CTP</strong>
+              <span class="quota-count"><b id="ctpCount">0</b>/8 bakanlık</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="CTP bakanlık kontenjanı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ctpBarWrap"><i id="ctpBar"></i></div>
+          </div>
+          <div class="quota quota-tdp" id="quotaTdp">
+            <div class="quota-head">
+              <span class="dot" aria-hidden="true"></span>
+              <strong>TDP</strong>
+              <span class="quota-count"><b id="tdpCount">0</b>/2 bakanlık</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="TDP bakanlık kontenjanı" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" id="tdpBarWrap"><i id="tdpBar"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="drawBtn" class="btn btn-primary" type="button">🎰 Hükümeti Kur!</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button">↺ Sıfırla</button>
+        <button id="soundToggle" class="btn btn-icon" type="button" aria-pressed="true" aria-label="Sesi aç veya kapat" title="Ses aç / kapat">🔊</button>
+        <p class="ticker" aria-live="off"><span id="tickerText">Hazırsan başla: 10 bakanlık, 28 vekil, tek kural TDP’ye tam 2 bakanlık!</span></p>
+      </div>
+
+      <section id="resultPanel" class="result" aria-label="Çekiliş sonucu" hidden>
+        <div class="result-burst" aria-hidden="true">🎉</div>
+        <div class="result-copy">
+          <p class="result-kicker">Koalisyon protokolü imzalandı (!)</p>
+          <h2>Yeni Kabine Hazır!</h2>
+          <p id="resultSummary" class="result-summary">
+            <img id="tdpLoserPhoto" class="loser-photo" alt="" width="480" height="600" hidden>
+            <span>CTP 8, TDP 2 bakanlık kaptı. TDP kontenjanı doldu; <strong id="tdpLoserName"></strong> bu sefer koltuk kaptıramadı.</span>
+          </p>
+        </div>
+        <div class="result-actions">
+          <button id="copyBtn" class="btn btn-dark" type="button">📋 Kabineyi Kopyala</button>
+          <button id="againBtn" class="btn btn-primary" type="button">🔁 Yeniden Çek</button>
+        </div>
+      </section>
+
+      <div id="ministryGrid" class="grid" aria-label="Bakanlıklar"></div>
+
+      <details class="rosters">
+        <summary>Kura havuzundaki vekiller kimler? (28 milletvekili)</summary>
+        <div class="rosters-body">
+          <div>
+            <h3 class="roster-title ctp-title">CTP · 25 milletvekili <small>(bakanlık havuzu: 24)</small></h3>
+            <p class="roster-note">Sıla Usar İncirli başbakan olduğu için kura dışı.</p>
+            <ul id="rosterCtp" class="roster-list"></ul>
+          </div>
+          <div>
+            <h3 class="roster-title tdp-title">TDP · 3 milletvekili <small>(kontenjan: 2)</small></h3>
+            <p class="roster-note">Üç vekilden ikisi bakan olacak; biri Meclis’te kalacak.</p>
+            <ul id="rosterTdp" class="roster-list"></ul>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Bu uygulama tamamen eğlence amaçlı bir kura oyunudur; gerçek kabine
+        atamalarıyla ilgisi yoktur. Kura sonuçları tarayıcıda rastgele üretilir.
+      </p>
+      <p class="footer-source">
+        Vekil listeleri: 6 Aralık 2026 KKTC erken genel seçimi resmi sonuçları (YSK) ·
+        Bakanlıklar: KKTC Bakanlar Kurulu yapısı (10 bakanlık) · Başbakan: Sıla Usar İncirli (CTP)<br>
+        Fotoğraflar: CTP resmî aday/vekil sitesi (milletvekili.ctpkibris.org) ve TDP resmî sitesi (tdpkibris.org)
+      </p>
+    </footer>
+  </div>
+
+  <p id="srLive" class="sr-only" aria-live="polite"></p>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="copyModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+      <h2 id="copyModalTitle">Panoya erişilemedi 🙈</h2>
+      <p class="modal-desc">Aşağıdaki metni seçip <kbd>Ctrl</kbd>+<kbd>C</kbd> (Mac’te <kbd>⌘</kbd>+<kbd>C</kbd>) ile kopyalayabilirsin.</p>
+      <textarea id="copyText" class="modal-text" readonly rows="11" aria-label="Kabine listesi"></textarea>
+      <div class="modal-actions">
+        <button id="copyModalSelect" class="btn btn-dark" type="button">Tümünü Seç</button>
+        <button id="copyModalClose" class="btn btn-ghost" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

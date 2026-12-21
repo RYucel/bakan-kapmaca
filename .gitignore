@@ -1,0 +1,8 @@
+# Vercel CLI yerel bağlantı klasörü
+.vercel
+
+# İşletim sistemi / editör artıkları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
