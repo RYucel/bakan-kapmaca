@@ -1,5 +1,7 @@
 # 🎰 Bakan Kapmaca — CTP–TDP Koalisyon Çekilişi
 
+🔗 **Canlı:** [bakan-kapmaca.vercel.app](https://bakan-kapmaca.vercel.app)
+
 KKTC'de kurulacak CTP–TDP koalisyon hükümeti için hazırlanmış, **eğlence amaçlı** bir
 rastgele bakanlık dağıtım oyunu. Kura çekilir; 10 bakanlık CTP ve TDP milletvekilleri
 arasında paylaştırılır. Tek kural: **TDP tam 2 bakanlık alabilir.** Kartlarda, başbakan

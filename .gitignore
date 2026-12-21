@@ -1,5 +1,6 @@
-# Vercel CLI yerel bağlantı klasörü
+# Vercel CLI yerel bağlantı ve ortam dosyaları
 .vercel
+.env*
 
 # İşletim sistemi / editör artıkları
 .DS_Store
